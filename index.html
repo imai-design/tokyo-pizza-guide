@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>東京＆板橋 ピッツァ名店ガイド</title>
-<meta name="description" content="板橋の地元名店から東京全域の名店まで、実在の評価で厳選したピザの名店ガイド。各店の地図リンク付き。">
+<meta name="description" content="板橋の地元名店から東京全域の名店まで、実在の評価で厳選したピザの名店ガイド。各店の食べログリンク＋『行った』チェック付き。">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="東京＆板橋 ピッツァ名店ガイド">
-<meta property="og:description" content="板橋＋東京全域で本当に旨いピザの名店を厳選。各店マップリンク付き。">
+<meta property="og:description" content="板橋＋東京全域で本当に旨いピザの名店を厳選。食べログリンク＆行ったチェック付き。">
 <meta property="og:type" content="website">
 <style>
   :root{
@@ -16,78 +16,65 @@
   }
   *{ box-sizing:border-box; margin:0; padding:0; }
   html{ scroll-behavior:smooth; }
-  body{
-    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
-    color:var(--ink); background:var(--cream); line-height:1.75; -webkit-font-smoothing:antialiased;
-  }
+  body{ font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+    color:var(--ink); background:var(--cream); line-height:1.75; -webkit-font-smoothing:antialiased; }
   .serif{ font-family:"Hiragino Mincho ProN","Yu Mincho",serif; }
   a{ color:inherit; }
   .wrap{ max-width:880px; margin:0 auto; padding:0 18px; }
-
-  /* HERO */
-  .hero{
-    background:radial-gradient(130% 90% at 50% -10%, #7d211c 0%, #5c1714 55%, #3f0f0d 100%);
-    color:#F7EAD2; text-align:center; padding:54px 18px 48px;
-  }
+  .hero{ background:radial-gradient(130% 90% at 50% -10%, #7d211c 0%, #5c1714 55%, #3f0f0d 100%); color:#F7EAD2; text-align:center; padding:54px 18px 46px; }
   .hero .stamp{ width:74px; height:74px; margin:0 auto 14px; display:block; }
   .hero .kicker{ letter-spacing:.42em; font-size:11px; color:var(--gold); text-transform:uppercase; padding-left:.42em; }
   .hero h1{ font-family:"Hiragino Mincho ProN",serif; font-weight:600; font-size:clamp(26px,6vw,40px); line-height:1.3; margin:14px 0 6px; color:#FBEFD6; }
   .hero .en{ font-size:13px; letter-spacing:.2em; color:var(--gold); margin-bottom:16px; }
   .hero p{ max-width:560px; margin:0 auto; color:#EAD8B8; font-size:15px; }
   .hero .meta{ margin-top:18px; font-size:12px; letter-spacing:.18em; color:#D8BE8E; }
-
-  /* JUMP NAV */
-  .nav{ position:sticky; top:0; z-index:5; background:rgba(251,246,236,.92); backdrop-filter:saturate(1.2) blur(6px); border-bottom:1px solid var(--line); }
-  .nav .wrap{ display:flex; gap:8px; padding:10px 18px; flex-wrap:wrap; }
-  .nav a{ text-decoration:none; font-size:13px; color:var(--red); border:1px solid #e7cfc9; background:#fff; padding:6px 12px; border-radius:999px; }
-  .nav a:hover{ background:var(--red); color:#fff; }
-
-  /* SECTION */
+  .nav{ position:sticky; top:0; z-index:5; background:rgba(251,246,236,.94); backdrop-filter:saturate(1.2) blur(6px); border-bottom:1px solid var(--line); }
+  .nav .wrap{ display:flex; gap:8px; padding:10px 18px; flex-wrap:wrap; align-items:center; }
+  .nav a.j{ text-decoration:none; font-size:13px; color:var(--red); border:1px solid #e7cfc9; background:#fff; padding:6px 12px; border-radius:999px; }
+  .nav a.j:hover{ background:var(--red); color:#fff; }
+  .nav .count{ margin-left:auto; font-size:13px; color:var(--basil); font-weight:700; }
+  .nav .count b{ font-size:15px; }
+  .nav .count a{ color:var(--muted); font-weight:400; font-size:12px; margin-left:8px; text-decoration:none; border-bottom:1px dotted var(--muted); }
   section{ padding:34px 0 8px; }
   .sec-head{ display:flex; align-items:baseline; gap:12px; border-bottom:2px solid var(--red); padding-bottom:10px; margin-bottom:6px; }
   .sec-no{ font-family:"Hiragino Mincho ProN",serif; font-size:34px; color:var(--red); font-weight:600; line-height:1; }
   .sec-head .it{ display:block; font-size:11px; letter-spacing:.26em; text-transform:uppercase; color:var(--terra); }
   .sec-head h2{ font-family:"Hiragino Mincho ProN",serif; font-size:clamp(19px,4.4vw,24px); font-weight:600; }
-  .sec-note{ color:var(--muted); font-size:14px; margin:10px 2px 20px; }
-
-  /* CARDS */
-  .grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .sec-note{ color:var(--muted); font-size:14px; margin:10px 2px 22px; }
+  .grid{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
   @media(max-width:640px){ .grid{ grid-template-columns:1fr; } }
-  .card{
-    background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:18px 18px 16px;
-    position:relative; box-shadow:0 2px 10px rgba(60,30,10,.04); transition:transform .15s, box-shadow .15s;
-  }
+  .card{ background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:18px 18px 16px; position:relative; box-shadow:0 2px 10px rgba(60,30,10,.04); transition:transform .15s, box-shadow .15s; }
   .card:hover{ transform:translateY(-2px); box-shadow:0 8px 24px rgba(60,30,10,.10); }
-  .card .rank{
-    position:absolute; top:-12px; left:16px; width:28px; height:28px; border-radius:50%;
-    background:var(--red); color:#fff; font-family:"Hiragino Mincho ProN",serif; font-weight:600;
-    display:flex; align-items:center; justify-content:center; font-size:15px; box-shadow:0 3px 6px rgba(0,0,0,.18);
-  }
-  .card h3{ font-family:"Hiragino Mincho ProN",serif; font-size:19px; line-height:1.3; margin:4px 0 2px; }
+  .card .rank{ position:absolute; top:-12px; left:16px; width:28px; height:28px; border-radius:50%; background:var(--red); color:#fff; font-family:"Hiragino Mincho ProN",serif; font-weight:600; display:flex; align-items:center; justify-content:center; font-size:15px; box-shadow:0 3px 6px rgba(0,0,0,.18); }
+  .visit{ position:absolute; top:-13px; right:14px; display:flex; align-items:center; gap:6px; }
+  .vlabel{ font-size:11px; color:var(--muted); background:var(--cream); padding:1px 7px; border-radius:7px; border:1px solid var(--line); }
+  .chk{ width:30px; height:30px; border-radius:50%; border:2px solid #d0c2ac; background:#fff; color:#d0c2ac; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; transition:all .15s; box-shadow:0 2px 5px rgba(0,0,0,.10); }
+  .chk svg{ width:16px; height:16px; }
+  .chk:hover{ border-color:var(--basil); color:var(--basil); }
+  .card.visited .chk{ background:var(--basil); border-color:var(--basil); color:#fff; }
+  .card.visited .vlabel{ color:#fff; background:var(--basil); border-color:var(--basil); font-weight:700; }
+  .card.visited{ box-shadow:inset 4px 0 0 var(--basil), 0 2px 10px rgba(60,30,10,.05); background:#FBFDF8; }
+  .card h3{ font-family:"Hiragino Mincho ProN",serif; font-size:19px; line-height:1.3; margin:4px 0 2px; padding-right:74px; }
   .card h3 a{ text-decoration:none; color:var(--ink); border-bottom:2px solid #f0d9c4; }
   .card h3 a:hover{ color:var(--red); border-bottom-color:var(--red); }
   .card .sub{ font-family:"Hiragino Mincho ProN",serif; font-style:italic; color:var(--terra); font-size:13px; margin-bottom:10px; }
   .card .area{ font-size:13.5px; color:var(--basil); font-weight:700; margin-bottom:9px; }
-  .card .area svg{ vertical-align:-2px; margin-right:4px; }
   .chips{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
-  .chip{ font-size:11.5px; padding:3px 9px; border-radius:6px; letter-spacing:.02em; }
+  .chip{ font-size:11.5px; padding:3px 9px; border-radius:6px; }
   .chip.style{ background:#f4ead8; color:#8a5a25; }
   .chip.napoli{ background:#eaf0e3; color:#456037; }
   .chip.price{ background:#fbe9e7; color:var(--red); font-weight:700; }
   .chip.badge{ background:#fff; color:var(--gold); border:1px solid var(--gold); }
   .card p{ font-size:14px; color:#403832; margin-bottom:12px; }
   .card .links{ border-top:1px dashed var(--line); padding-top:10px; display:flex; gap:14px; align-items:center; }
-  .card .links a{ font-size:13px; color:var(--red); text-decoration:none; font-weight:600; display:inline-flex; align-items:center; gap:4px; }
+  .card .links a{ font-size:13px; color:var(--red); text-decoration:none; font-weight:600; }
   .card .links a:hover{ text-decoration:underline; }
   .card .note{ font-size:12.5px; color:var(--muted); margin-left:auto; font-weight:400; }
-
   .mini{ margin-top:22px; background:#fff; border:1px solid var(--line); border-left:4px solid var(--basil); border-radius:10px; padding:16px 18px; }
   .mini b{ color:var(--basil); font-family:"Hiragino Mincho ProN",serif; font-size:16px; }
   .mini .row{ margin-top:10px; display:flex; flex-wrap:wrap; gap:8px 10px; }
   .mini .row a{ text-decoration:none; font-size:13.5px; color:#3c3a37; background:#f6f1e6; border:1px solid var(--line); padding:5px 11px; border-radius:8px; }
   .mini .row a:hover{ background:var(--basil); color:#fff; }
-
-  /* APPENDIX */
   .panel{ background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin-bottom:16px; }
   .panel h3{ font-family:"Hiragino Mincho ProN",serif; color:var(--red); font-size:17px; margin-bottom:12px; }
   table{ width:100%; border-collapse:collapse; font-size:13.5px; }
@@ -99,10 +86,8 @@
   .tips .t{ background:#fff; border:1px solid var(--line); border-top:3px solid var(--basil); border-radius:10px; padding:15px 16px; }
   .tips .t b{ font-family:"Hiragino Mincho ProN",serif; color:var(--basil); display:block; margin-bottom:6px; font-size:15px; }
   .tips .t p{ font-size:13.5px; color:#403832; }
-
   .disclaimer{ background:#fbe9e7; border:1px solid #f1cfca; border-radius:10px; padding:15px 17px; font-size:13px; color:#6b4a47; }
   .disclaimer b{ color:var(--red); }
-
   footer{ margin-top:30px; padding:26px 0 50px; border-top:1px solid var(--line); color:var(--muted); font-size:12.5px; text-align:center; }
   footer a{ color:var(--terra); }
   footer .src{ margin-bottom:10px; }
@@ -123,205 +108,194 @@
   <div class="kicker">A Curated Pizza Guide</div>
   <h1 class="serif">東京＆板橋<br>ピッツァ名店ガイド</h1>
   <div class="en">BEST PIZZERIE · TOKYO &amp; ITABASHI</div>
-  <p>地元・板橋で本当に旨い店から、東京が世界に誇る名店まで。「一枚のために出かけたくなる」ピッツェリアだけを厳選しました。各店名をタップすると地図が開きます。</p>
+  <p>地元・板橋で本当に旨い店から、東京が世界に誇る名店まで。店名をタップすると食べログが開きます。右上の○で「行った」を記録できます（この端末に保存）。</p>
   <div class="meta">SELECTED 2026 ・ 全16軒厳選</div>
 </header>
 
 <nav class="nav"><div class="wrap">
-  <a href="#itabashi">板橋の名店</a>
-  <a href="#tokyo">東京全域の名店</a>
-  <a href="#know">スタイル＆コツ</a>
+  <a class="j" href="#itabashi">板橋の名店</a>
+  <a class="j" href="#tokyo">東京全域の名店</a>
+  <a class="j" href="#know">スタイル＆コツ</a>
+  <span class="count">行った <b id="cnt">0</b> / 16軒<a href="#" id="reset">リセット</a></span>
 </div></nav>
 
 <main class="wrap">
 
-<!-- ITABASHI -->
 <section id="itabashi">
   <div class="sec-head"><span class="sec-no serif">01</span><div><span class="it">Itabashi · La Pizza del Quartiere</span><h2 class="serif">板橋の名店 ― 地元で本当に旨い一枚</h2></div></div>
   <p class="sec-note">普段づかいできて、しかも本格。板橋区・東武東上線沿線で評価の高いピッツェリアを集めました。</p>
-
   <div class="grid">
-    <div class="card"><span class="rank serif">1</span>
-      <h3 class="serif"><a href="https://www.google.com/maps/search/ペルケノ+中板橋" target="_blank" rel="noopener">ペルケノ！</a></h3>
+    <div class="card" data-id="ita1"><span class="rank serif">1</span>
+      <div class="visit"><span class="vlabel">行った</span><button class="chk" type="button" aria-pressed="false" title="行ったらタップ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></button></div>
+      <h3 class="serif"><a href="https://tabelog.com/rst/rstsearch/?sk=%E3%83%9A%E3%83%AB%E3%82%B1%E3%83%8E%20%E4%B8%AD%E6%9D%BF%E6%A9%8B%20%E3%83%94%E3%82%B6" target="_blank" rel="noopener">ペルケノ！</a></h3>
       <div class="sub">Perché no!</div>
       <div class="area">◉ 中板橋駅 徒歩2分（板橋区）</div>
       <div class="chips"><span class="chip napoli">ナポリ</span><span class="chip style">テイクアウト可</span><span class="chip price">¥¥</span></div>
       <p>「板橋・東武沿線」ランキング上位の常連。こぢんまりとした人気店で、窯で焼く本格的な一枚を気軽に。持ち帰りでも楽しめる。</p>
-      <div class="links"><a href="https://www.google.com/maps/search/ペルケノ+中板橋" target="_blank" rel="noopener">地図で見る ↗</a><span class="note">まず一軒の定番</span></div>
+      <div class="links"><a href="https://tabelog.com/rst/rstsearch/?sk=%E3%83%9A%E3%83%AB%E3%82%B1%E3%83%8E%20%E4%B8%AD%E6%9D%BF%E6%A9%8B%20%E3%83%94%E3%82%B6" target="_blank" rel="noopener">食べログで見る ↗</a><span class="note">まず一軒の定番</span></div>
     </div>
-
-    <div class="card"><span class="rank serif">2</span>
-      <h3 class="serif"><a href="https://www.google.com/maps/search/ピッツェリア+ローロ+大山" target="_blank" rel="noopener">ピッツェリア ローロ</a></h3>
-      <div class="sub">Pizzeria L'oro</div>
+    <div class="card" data-id="ita2"><span class="rank serif">2</span>
+      <div class="visit"><span class="vlabel">行った</span><button class="chk" type="button" aria-pressed="false" title="行ったらタップ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></button></div>
+      <h3 class="serif"><a href="https://tabelog.com/rst/rstsearch/?sk=%E3%83%94%E3%83%83%E3%83%84%E3%82%A7%E3%83%AA%E3%82%A2%20%E3%83%AD%E3%83%BC%E3%83%AD%20%E5%A4%A7%E5%B1%B1" target="_blank" rel="noopener">ピッツェリア ローロ</a></h3>
+      <div class="sub">Pizzeria L&#x27;oro</div>
       <div class="area">◉ 大山駅 徒歩2分（板橋区大山）</div>
       <div class="chips"><span class="chip napoli">ナポリ</span><span class="chip style">石窯</span><span class="chip price">¥¥</span></div>
       <p>路地裏の隠れ家的ピッツェリア。店内の石窯で焼く、外はカリッと中はモチモチの生地が看板。パスタも評判で、デートにも。</p>
-      <div class="links"><a href="https://www.google.com/maps/search/ピッツェリア+ローロ+大山" target="_blank" rel="noopener">地図で見る ↗</a><span class="note">大山ハッピーロード近く</span></div>
+      <div class="links"><a href="https://tabelog.com/rst/rstsearch/?sk=%E3%83%94%E3%83%83%E3%83%84%E3%82%A7%E3%83%AA%E3%82%A2%20%E3%83%AD%E3%83%BC%E3%83%AD%20%E5%A4%A7%E5%B1%B1" target="_blank" rel="noopener">食べログで見る ↗</a><span class="note">大山ハッピーロード近く</span></div>
     </div>
-
-    <div class="card"><span class="rank serif">3</span>
-      <h3 class="serif"><a href="https://www.google.com/maps/search/トラットリア+ナティーボ+平和台" target="_blank" rel="noopener">トラットリア ナティーボ</a></h3>
+    <div class="card" data-id="ita3"><span class="rank serif">3</span>
+      <div class="visit"><span class="vlabel">行った</span><button class="chk" type="button" aria-pressed="false" title="行ったらタップ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></button></div>
+      <h3 class="serif"><a href="https://tabelog.com/rst/rstsearch/?sk=%E3%83%88%E3%83%A9%E3%83%83%E3%83%88%E3%83%AA%E3%82%A2%20%E3%83%8A%E3%83%86%E3%82%A3%E3%83%BC%E3%83%9C%20%E5%B9%B3%E5%92%8C%E5%8F%B0" target="_blank" rel="noopener">トラットリア ナティーボ</a></h3>
       <div class="sub">Trattoria Nativo</div>
       <div class="area">◉ 平和台駅 徒歩すぐ（板橋／練馬境）</div>
       <div class="chips"><span class="chip style">イタリアン</span><span class="chip napoli">ナポリ</span><span class="chip price">¥¥¥</span></div>
       <p>このエリアで頭ひとつ抜けた高評価。ピッツァはもちろん前菜・パスタまで本格イタリアンとして満足度が高い。記念日にも。</p>
-      <div class="links"><a href="https://www.google.com/maps/search/トラットリア+ナティーボ+平和台" target="_blank" rel="noopener">地図で見る ↗</a><span class="note">エリア最高評価クラス</span></div>
+      <div class="links"><a href="https://tabelog.com/rst/rstsearch/?sk=%E3%83%88%E3%83%A9%E3%83%83%E3%83%88%E3%83%AA%E3%82%A2%20%E3%83%8A%E3%83%86%E3%82%A3%E3%83%BC%E3%83%9C%20%E5%B9%B3%E5%92%8C%E5%8F%B0" target="_blank" rel="noopener">食べログで見る ↗</a><span class="note">エリア最高評価クラス</span></div>
     </div>
-
-    <div class="card"><span class="rank serif">4</span>
-      <h3 class="serif"><a href="https://www.google.com/maps/search/PIZZERIA+TATSU+板橋区役所前" target="_blank" rel="noopener">ピッツェリア タツ</a></h3>
+    <div class="card" data-id="ita4"><span class="rank serif">4</span>
+      <div class="visit"><span class="vlabel">行った</span><button class="chk" type="button" aria-pressed="false" title="行ったらタップ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></button></div>
+      <h3 class="serif"><a href="https://tabelog.com/rst/rstsearch/?sk=PIZZERIA%20TATSU%20%E6%9D%BF%E6%A9%8B" target="_blank" rel="noopener">ピッツェリア タツ</a></h3>
       <div class="sub">Pizzeria Tatsu</div>
       <div class="area">◉ 板橋区役所前・大山（板橋区）</div>
       <div class="chips"><span class="chip napoli">ナポリ</span><span class="chip price">¥¥</span></div>
       <p>「板橋でうまいピザといえば」と地元で名前の挙がる実力店。窯焼きの本格ピッツァをリーズナブルに楽しめる、頼れる一軒。</p>
-      <div class="links"><a href="https://www.google.com/maps/search/PIZZERIA+TATSU+板橋区役所前" target="_blank" rel="noopener">地図で見る ↗</a><span class="note">区役所前エリア</span></div>
+      <div class="links"><a href="https://tabelog.com/rst/rstsearch/?sk=PIZZERIA%20TATSU%20%E6%9D%BF%E6%A9%8B" target="_blank" rel="noopener">食べログで見る ↗</a><span class="note">区役所前エリア</span></div>
     </div>
-
-    <div class="card"><span class="rank serif">5</span>
-      <h3 class="serif"><a href="https://www.google.com/maps/search/ピッツェリア+モニカ+西台" target="_blank" rel="noopener">ピッツェリア モニカ</a></h3>
+    <div class="card" data-id="ita5"><span class="rank serif">5</span>
+      <div class="visit"><span class="vlabel">行った</span><button class="chk" type="button" aria-pressed="false" title="行ったらタップ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></button></div>
+      <h3 class="serif"><a href="https://tabelog.com/rst/rstsearch/?sk=%E3%83%94%E3%83%83%E3%83%84%E3%82%A7%E3%83%AA%E3%82%A2%20%E3%83%A2%E3%83%8B%E3%82%AB%20%E8%A5%BF%E5%8F%B0" target="_blank" rel="noopener">ピッツェリア モニカ</a></h3>
       <div class="sub">Pizzeria Monica</div>
       <div class="area">◉ 西台・高島平（板橋区）</div>
       <div class="chips"><span class="chip napoli">ナポリ</span><span class="chip style">自然派</span><span class="chip price">¥¥</span></div>
       <p>素材にこだわる自然派イタリアンの薪窯ピッツァ。高島平・西台エリアでは貴重な本格派で、丁寧な一枚を味わえる。</p>
-      <div class="links"><a href="https://www.google.com/maps/search/ピッツェリア+モニカ+西台" target="_blank" rel="noopener">地図で見る ↗</a><span class="note">高島平側の本格ナポリ</span></div>
+      <div class="links"><a href="https://tabelog.com/rst/rstsearch/?sk=%E3%83%94%E3%83%83%E3%83%84%E3%82%A7%E3%83%AA%E3%82%A2%20%E3%83%A2%E3%83%8B%E3%82%AB%20%E8%A5%BF%E5%8F%B0" target="_blank" rel="noopener">食べログで見る ↗</a><span class="note">高島平側の本格ナポリ</span></div>
     </div>
-
-    <div class="card"><span class="rank serif">6</span>
-      <h3 class="serif"><a href="https://www.google.com/maps/search/ピッツェリア+チーロ+東武練馬" target="_blank" rel="noopener">ピッツェリア チーロ 東武練馬店</a></h3>
+    <div class="card" data-id="ita6"><span class="rank serif">6</span>
+      <div class="visit"><span class="vlabel">行った</span><button class="chk" type="button" aria-pressed="false" title="行ったらタップ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></button></div>
+      <h3 class="serif"><a href="https://tabelog.com/rst/rstsearch/?sk=%E3%83%94%E3%83%83%E3%83%84%E3%82%A7%E3%83%AA%E3%82%A2%20%E3%83%81%E3%83%BC%E3%83%AD%20%E6%9D%B1%E6%AD%A6%E7%B7%B4%E9%A6%AC" target="_blank" rel="noopener">ピッツェリア チーロ 東武練馬店</a></h3>
       <div class="sub">Pizzeria Ciro</div>
       <div class="area">◉ 東武練馬駅 すぐ（板橋／練馬境）</div>
       <div class="chips"><span class="chip napoli">ナポリ</span><span class="chip price">¥¥</span></div>
       <p>東武練馬の本格ナポリピッツェリア。気取らない雰囲気で、王道のマルゲリータからしっかり楽しめる。板橋北部からのアクセス良好。</p>
-      <div class="links"><a href="https://www.google.com/maps/search/ピッツェリア+チーロ+東武練馬" target="_blank" rel="noopener">地図で見る ↗</a><span class="note">普段づかいの本格ナポリ</span></div>
+      <div class="links"><a href="https://tabelog.com/rst/rstsearch/?sk=%E3%83%94%E3%83%83%E3%83%84%E3%82%A7%E3%83%AA%E3%82%A2%20%E3%83%81%E3%83%BC%E3%83%AD%20%E6%9D%B1%E6%AD%A6%E7%B7%B4%E9%A6%AC" target="_blank" rel="noopener">食べログで見る ↗</a><span class="note">普段づかいの本格ナポリ</span></div>
     </div>
   </div>
-
-  <div class="mini">
-    <b>地元のもう一軒（覚えておくと便利）</b>
-    <div class="row">
-      <a href="https://www.google.com/maps/search/ニチーノ+上板橋" target="_blank" rel="noopener">ニチーノ（上板橋）</a>
-      <a href="https://www.google.com/maps/search/Plurale+大山+イタリアン" target="_blank" rel="noopener">Plurale（大山・ローマ風）</a>
-      <a href="https://www.google.com/maps/search/アッシャゴ+西巣鴨+ピザ" target="_blank" rel="noopener">アッシャゴ（西巣鴨）</a>
-      <a href="https://www.google.com/maps/search/バルカローラ+ときわ台" target="_blank" rel="noopener">バルカローラ（ときわ台）</a>
-    </div>
-  </div>
+  <div class="mini"><b>地元のもう一軒（覚えておくと便利）</b><div class="row">
+      <a href="https://tabelog.com/rst/rstsearch/?sk=%E3%83%8B%E3%83%81%E3%83%BC%E3%83%8E%20%E4%B8%8A%E6%9D%BF%E6%A9%8B" target="_blank" rel="noopener">ニチーノ（上板橋）</a>
+      <a href="https://tabelog.com/rst/rstsearch/?sk=Plurale%20%E5%A4%A7%E5%B1%B1%20%E3%82%A4%E3%82%BF%E3%83%AA%E3%82%A2%E3%83%B3" target="_blank" rel="noopener">Plurale（大山・ローマ風）</a>
+      <a href="https://tabelog.com/rst/rstsearch/?sk=%E3%82%A2%E3%83%83%E3%82%B7%E3%83%A3%E3%82%B4%20%E8%A5%BF%E5%B7%A3%E9%B4%A8%20%E3%83%94%E3%82%B6" target="_blank" rel="noopener">アッシャゴ（西巣鴨）</a>
+      <a href="https://tabelog.com/rst/rstsearch/?sk=%E3%83%90%E3%83%AB%E3%82%AB%E3%83%AD%E3%83%BC%E3%83%A9%20%E3%81%A8%E3%81%8D%E3%82%8F%E5%8F%B0" target="_blank" rel="noopener">バルカローラ（ときわ台）</a>
+    </div></div>
 </section>
 
-<!-- TOKYO -->
 <section id="tokyo">
   <div class="sec-head"><span class="sec-no serif">02</span><div><span class="it">Tokyo · Le Grandi Pizzerie</span><h2 class="serif">東京全域の名店 ― 一度は行きたい一枚</h2></div></div>
   <p class="sec-note">世界ランキングや百名店に名を連ねる、東京が誇るトップ・ピッツェリア。予定を立てて訪れる価値あり。</p>
-
   <div class="grid">
-    <div class="card"><span class="rank serif">1</span>
-      <h3 class="serif"><a href="https://www.google.com/maps/search/聖林館+中目黒" target="_blank" rel="noopener">聖林館</a></h3>
+    <div class="card" data-id="tok1"><span class="rank serif">1</span>
+      <div class="visit"><span class="vlabel">行った</span><button class="chk" type="button" aria-pressed="false" title="行ったらタップ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></button></div>
+      <h3 class="serif"><a href="https://tabelog.com/rst/rstsearch/?sk=%E8%81%96%E6%9E%97%E9%A4%A8%20%E4%B8%AD%E7%9B%AE%E9%BB%92" target="_blank" rel="noopener">聖林館</a></h3>
       <div class="sub">Seirinkan</div>
       <div class="area">◉ 中目黒駅（目黒区）</div>
       <div class="chips"><span class="chip napoli">ナポリ</span><span class="chip style">薪窯</span><span class="chip price">¥¥</span><span class="chip badge">百名店2025</span></div>
       <p>日本のナポリピッツァの“聖地”。メニューはマルゲリータとマリナーラの2種だけ。薪窯で焼く一枚に職人の哲学が宿る。一度は巡礼を。</p>
-      <div class="links"><a href="https://www.google.com/maps/search/聖林館+中目黒" target="_blank" rel="noopener">地図で見る ↗</a><span class="note">まずマルゲリータを</span></div>
+      <div class="links"><a href="https://tabelog.com/rst/rstsearch/?sk=%E8%81%96%E6%9E%97%E9%A4%A8%20%E4%B8%AD%E7%9B%AE%E9%BB%92" target="_blank" rel="noopener">食べログで見る ↗</a><span class="note">まずマルゲリータを</span></div>
     </div>
-
-    <div class="card"><span class="rank serif">2</span>
-      <h3 class="serif"><a href="https://www.google.com/maps/search/Pizzeria+da+ISA+中目黒" target="_blank" rel="noopener">ダ・イーサ</a></h3>
+    <div class="card" data-id="tok2"><span class="rank serif">2</span>
+      <div class="visit"><span class="vlabel">行った</span><button class="chk" type="button" aria-pressed="false" title="行ったらタップ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></button></div>
+      <h3 class="serif"><a href="https://tabelog.com/rst/rstsearch/?sk=%E3%83%80%E3%83%BB%E3%82%A4%E3%83%BC%E3%82%B5%20%E4%B8%AD%E7%9B%AE%E9%BB%92%20%E3%83%94%E3%82%B6" target="_blank" rel="noopener">ダ・イーサ</a></h3>
       <div class="sub">Pizzeria e Trattoria da ISA</div>
       <div class="area">◉ 中目黒駅（目黒区）</div>
       <div class="chips"><span class="chip napoli">ナポリ</span><span class="chip price">¥¥¥</span><span class="chip badge">世界選手権王者</span></div>
       <p>店主・山本尚徳氏は世界ピッツァ選手権で連覇した実力者。とろけるような縁と香り高い生地は別格。アジアのランキング常連の名店。</p>
-      <div class="links"><a href="https://www.google.com/maps/search/Pizzeria+da+ISA+中目黒" target="_blank" rel="noopener">地図で見る ↗</a><span class="note">名物サンタ・ルチア</span></div>
+      <div class="links"><a href="https://tabelog.com/rst/rstsearch/?sk=%E3%83%80%E3%83%BB%E3%82%A4%E3%83%BC%E3%82%B5%20%E4%B8%AD%E7%9B%AE%E9%BB%92%20%E3%83%94%E3%82%B6" target="_blank" rel="noopener">食べログで見る ↗</a><span class="note">名物サンタ・ルチア</span></div>
     </div>
-
-    <div class="card"><span class="rank serif">3</span>
-      <h3 class="serif"><a href="https://www.google.com/maps/search/SAVOY+麻布十番+ピザ" target="_blank" rel="noopener">サヴォイ とまととちーず店</a></h3>
+    <div class="card" data-id="tok3"><span class="rank serif">3</span>
+      <div class="visit"><span class="vlabel">行った</span><button class="chk" type="button" aria-pressed="false" title="行ったらタップ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></button></div>
+      <h3 class="serif"><a href="https://tabelog.com/rst/rstsearch/?sk=%E3%82%B5%E3%83%B4%E3%82%A9%E3%82%A4%20%E3%81%A8%E3%81%BE%E3%81%A8%E3%81%A8%E3%81%A1%E3%83%BC%E3%81%9A%20%E9%BA%BB%E5%B8%83%E5%8D%81%E7%95%AA" target="_blank" rel="noopener">サヴォイ とまととちーず店</a></h3>
       <div class="sub">Savoy</div>
       <div class="area">◉ 麻布十番駅（港区）</div>
       <div class="chips"><span class="chip napoli">ナポリ</span><span class="chip price">¥¥</span><span class="chip badge">百名店2025</span></div>
       <p>東京におけるナポリピッツァの草分け的存在。シンプルなマルゲリータとマリナーラで勝負する潔さ。素材の良さが一枚に凝縮。</p>
-      <div class="links"><a href="https://www.google.com/maps/search/SAVOY+麻布十番+ピザ" target="_blank" rel="noopener">地図で見る ↗</a><span class="note">カウンター中心</span></div>
+      <div class="links"><a href="https://tabelog.com/rst/rstsearch/?sk=%E3%82%B5%E3%83%B4%E3%82%A9%E3%82%A4%20%E3%81%A8%E3%81%BE%E3%81%A8%E3%81%A8%E3%81%A1%E3%83%BC%E3%81%9A%20%E9%BA%BB%E5%B8%83%E5%8D%81%E7%95%AA" target="_blank" rel="noopener">食べログで見る ↗</a><span class="note">カウンター中心</span></div>
     </div>
-
-    <div class="card"><span class="rank serif">4</span>
-      <h3 class="serif"><a href="https://www.google.com/maps/search/Pizza+Studio+Tamaki+東麻布" target="_blank" rel="noopener">ピッツァ スタジオ タマキ</a></h3>
+    <div class="card" data-id="tok4"><span class="rank serif">4</span>
+      <div class="visit"><span class="vlabel">行った</span><button class="chk" type="button" aria-pressed="false" title="行ったらタップ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></button></div>
+      <h3 class="serif"><a href="https://tabelog.com/rst/rstsearch/?sk=PST%20%E3%83%94%E3%83%83%E3%83%84%E3%82%A1%E3%82%B9%E3%82%BF%E3%82%B8%E3%82%AA%E3%82%BF%E3%83%9E%E3%82%AD%20%E6%9D%B1%E9%BA%BB%E5%B8%83" target="_blank" rel="noopener">ピッツァ スタジオ タマキ</a></h3>
       <div class="sub">PST · Pizza Studio Tamaki</div>
       <div class="area">◉ 赤羽橋駅・東麻布（港区）</div>
       <div class="chips"><span class="chip napoli">ナポリ系</span><span class="chip price">¥¥¥</span><span class="chip badge">百名店2025</span></div>
       <p>中村拓巳シェフが生み出す唯一無二の一枚。香ばしく焼き上げた縁とジューシーな中心のコントラストにファン多数。予約必須。</p>
-      <div class="links"><a href="https://www.google.com/maps/search/Pizza+Studio+Tamaki+東麻布" target="_blank" rel="noopener">地図で見る ↗</a><span class="note">独自のTAMAKIスタイル</span></div>
+      <div class="links"><a href="https://tabelog.com/rst/rstsearch/?sk=PST%20%E3%83%94%E3%83%83%E3%83%84%E3%82%A1%E3%82%B9%E3%82%BF%E3%82%B8%E3%82%AA%E3%82%BF%E3%83%9E%E3%82%AD%20%E6%9D%B1%E9%BA%BB%E5%B8%83" target="_blank" rel="noopener">食べログで見る ↗</a><span class="note">独自のTAMAKIスタイル</span></div>
     </div>
-
-    <div class="card"><span class="rank serif">5</span>
-      <h3 class="serif"><a href="https://www.google.com/maps/search/ダ・ミケーレ+恵比寿" target="_blank" rel="noopener">ダ・ミケーレ 恵比寿</a></h3>
-      <div class="sub">L'Antica Pizzeria da Michele</div>
+    <div class="card" data-id="tok5"><span class="rank serif">5</span>
+      <div class="visit"><span class="vlabel">行った</span><button class="chk" type="button" aria-pressed="false" title="行ったらタップ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></button></div>
+      <h3 class="serif"><a href="https://tabelog.com/rst/rstsearch/?sk=%E3%83%80%E3%83%BB%E3%83%9F%E3%82%B1%E3%83%BC%E3%83%AC%20%E6%81%B5%E6%AF%94%E5%AF%BF" target="_blank" rel="noopener">ダ・ミケーレ 恵比寿</a></h3>
+      <div class="sub">L&#x27;Antica Pizzeria da Michele</div>
       <div class="area">◉ 恵比寿駅（渋谷区）</div>
       <div class="chips"><span class="chip napoli">ナポリ</span><span class="chip price">¥¥</span><span class="chip badge">百名店2025</span></div>
       <p>1870年創業、ナポリの伝説的ピッツェリアの日本店。映画にも登場した本場の味を東京で。長時間熟成の生地を高温の薪窯でさっと焼く王道。</p>
-      <div class="links"><a href="https://www.google.com/maps/search/ダ・ミケーレ+恵比寿" target="_blank" rel="noopener">地図で見る ↗</a><span class="note">ナポリの原点</span></div>
+      <div class="links"><a href="https://tabelog.com/rst/rstsearch/?sk=%E3%83%80%E3%83%BB%E3%83%9F%E3%82%B1%E3%83%BC%E3%83%AC%20%E6%81%B5%E6%AF%94%E5%AF%BF" target="_blank" rel="noopener">食べログで見る ↗</a><span class="note">ナポリの原点</span></div>
     </div>
-
-    <div class="card"><span class="rank serif">6</span>
-      <h3 class="serif"><a href="https://www.google.com/maps/search/Pizza+4Ps+神谷町" target="_blank" rel="noopener">ピザ フォーピーズ</a></h3>
-      <div class="sub">Pizza 4P's</div>
+    <div class="card" data-id="tok6"><span class="rank serif">6</span>
+      <div class="visit"><span class="vlabel">行った</span><button class="chk" type="button" aria-pressed="false" title="行ったらタップ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></button></div>
+      <h3 class="serif"><a href="https://tabelog.com/rst/rstsearch/?sk=Pizza%204Ps%20%E7%A5%9E%E8%B0%B7%E7%94%BA" target="_blank" rel="noopener">ピザ フォーピーズ</a></h3>
+      <div class="sub">Pizza 4P&#x27;s</div>
       <div class="area">◉ 神谷町駅（港区）</div>
       <div class="chips"><span class="chip style">創作ナポリ</span><span class="chip price">¥¥¥</span><span class="chip badge">百名店2025</span></div>
       <p>ベトナム・ホーチミン発の話題店。自家製チーズを使った創作ピッツァが評判で、ハーフ&amp;ハーフの遊び心も魅力。接待にも映える。</p>
-      <div class="links"><a href="https://www.google.com/maps/search/Pizza+4Ps+神谷町" target="_blank" rel="noopener">地図で見る ↗</a><span class="note">自家製ブッラータ</span></div>
+      <div class="links"><a href="https://tabelog.com/rst/rstsearch/?sk=Pizza%204Ps%20%E7%A5%9E%E8%B0%B7%E7%94%BA" target="_blank" rel="noopener">食べログで見る ↗</a><span class="note">自家製ブッラータ</span></div>
     </div>
-
-    <div class="card"><span class="rank serif">7</span>
-      <h3 class="serif"><a href="https://www.google.com/maps/search/The+Pizza+Bar+on+38th+マンダリンオリエンタル東京" target="_blank" rel="noopener">ザ・ピッツァバー オン 38TH</a></h3>
+    <div class="card" data-id="tok7"><span class="rank serif">7</span>
+      <div class="visit"><span class="vlabel">行った</span><button class="chk" type="button" aria-pressed="false" title="行ったらタップ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></button></div>
+      <h3 class="serif"><a href="https://tabelog.com/rst/rstsearch/?sk=%E3%83%94%E3%83%83%E3%83%84%E3%82%A1%E3%83%90%E3%83%BC%20%E3%82%AA%E3%83%B338th%20%E3%83%9E%E3%83%B3%E3%83%80%E3%83%AA%E3%83%B3%E3%82%AA%E3%83%AA%E3%82%A8%E3%83%B3%E3%82%BF%E3%83%AB%E6%9D%B1%E4%BA%AC" target="_blank" rel="noopener">ザ・ピッツァバー オン 38TH</a></h3>
       <div class="sub">The Pizza Bar on 38th</div>
       <div class="area">◉ 三越前駅・マンダリン オリエンタル東京（中央区）</div>
       <div class="chips"><span class="chip style">コース仕立て</span><span class="chip price">¥¥¥¥</span><span class="chip badge">特別な日に</span></div>
       <p>地上38階、わずか9席のピッツァバー。目の前で焼かれる一枚をコースで味わう“世界一予約が取れない”体験。記念日のために。</p>
-      <div class="links"><a href="https://www.google.com/maps/search/The+Pizza+Bar+on+38th+マンダリンオリエンタル東京" target="_blank" rel="noopener">地図で見る ↗</a><span class="note">予約は争奪戦</span></div>
+      <div class="links"><a href="https://tabelog.com/rst/rstsearch/?sk=%E3%83%94%E3%83%83%E3%83%84%E3%82%A1%E3%83%90%E3%83%BC%20%E3%82%AA%E3%83%B338th%20%E3%83%9E%E3%83%B3%E3%83%80%E3%83%AA%E3%83%B3%E3%82%AA%E3%83%AA%E3%82%A8%E3%83%B3%E3%82%BF%E3%83%AB%E6%9D%B1%E4%BA%AC" target="_blank" rel="noopener">食べログで見る ↗</a><span class="note">予約は争奪戦</span></div>
     </div>
-
-    <div class="card"><span class="rank serif">8</span>
-      <h3 class="serif"><a href="https://www.google.com/maps/search/La+Tripletta+武蔵小山" target="_blank" rel="noopener">ラ・トリプレッタ</a></h3>
+    <div class="card" data-id="tok8"><span class="rank serif">8</span>
+      <div class="visit"><span class="vlabel">行った</span><button class="chk" type="button" aria-pressed="false" title="行ったらタップ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></button></div>
+      <h3 class="serif"><a href="https://tabelog.com/rst/rstsearch/?sk=%E3%83%A9%E3%83%BB%E3%83%88%E3%83%AA%E3%83%97%E3%83%AC%E3%83%83%E3%82%BF%20%E6%AD%A6%E8%94%B5%E5%B0%8F%E5%B1%B1" target="_blank" rel="noopener">ラ・トリプレッタ</a></h3>
       <div class="sub">La Tripletta</div>
       <div class="area">◉ 武蔵小山駅（品川区）</div>
       <div class="chips"><span class="chip napoli">ナポリ</span><span class="chip style">薪窯</span><span class="chip price">¥¥</span><span class="chip badge">百名店2025</span></div>
       <p>本場仕込みの薪窯ナポリピッツァで高い評価を得る人気店。生地の香りともっちり感が見事で、武蔵小山まで足を運ぶ価値あり。</p>
-      <div class="links"><a href="https://www.google.com/maps/search/La+Tripletta+武蔵小山" target="_blank" rel="noopener">地図で見る ↗</a><span class="note">活気ある店内</span></div>
+      <div class="links"><a href="https://tabelog.com/rst/rstsearch/?sk=%E3%83%A9%E3%83%BB%E3%83%88%E3%83%AA%E3%83%97%E3%83%AC%E3%83%83%E3%82%BF%20%E6%AD%A6%E8%94%B5%E5%B0%8F%E5%B1%B1" target="_blank" rel="noopener">食べログで見る ↗</a><span class="note">活気ある店内</span></div>
     </div>
-
-    <div class="card"><span class="rank serif">9</span>
-      <h3 class="serif"><a href="https://www.google.com/maps/search/400℃+PIZZA+TOKYO+神楽坂" target="_blank" rel="noopener">400℃ ピッツァ トウキョウ</a></h3>
+    <div class="card" data-id="tok9"><span class="rank serif">9</span>
+      <div class="visit"><span class="vlabel">行った</span><button class="chk" type="button" aria-pressed="false" title="行ったらタップ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></button></div>
+      <h3 class="serif"><a href="https://tabelog.com/rst/rstsearch/?sk=400%E2%84%83%20PIZZA%20TOKYO%20%E7%A5%9E%E6%A5%BD%E5%9D%82" target="_blank" rel="noopener">400℃ ピッツァ トウキョウ</a></h3>
       <div class="sub">400℃ PIZZA TOKYO</div>
       <div class="area">◉ 牛込神楽坂駅（新宿区）</div>
       <div class="chips"><span class="chip napoli">ナポリ</span><span class="chip price">¥¥</span><span class="chip badge">百名店2025</span></div>
       <p>高温窯で一気に焼き上げる本格ナポリ。2025年に百名店初選出の注目株。神楽坂さんぽと合わせて立ち寄りたい新世代の実力店。</p>
-      <div class="links"><a href="https://www.google.com/maps/search/400℃+PIZZA+TOKYO+神楽坂" target="_blank" rel="noopener">地図で見る ↗</a><span class="note">気軽さと本格派</span></div>
+      <div class="links"><a href="https://tabelog.com/rst/rstsearch/?sk=400%E2%84%83%20PIZZA%20TOKYO%20%E7%A5%9E%E6%A5%BD%E5%9D%82" target="_blank" rel="noopener">食べログで見る ↗</a><span class="note">気軽さと本格派</span></div>
     </div>
-
-    <div class="card"><span class="rank serif">10</span>
-      <h3 class="serif"><a href="https://www.google.com/maps/search/PIZZA+BORSA+池袋" target="_blank" rel="noopener">ピッツァ ボルサ</a></h3>
+    <div class="card" data-id="tok10"><span class="rank serif">10</span>
+      <div class="visit"><span class="vlabel">行った</span><button class="chk" type="button" aria-pressed="false" title="行ったらタップ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></button></div>
+      <h3 class="serif"><a href="https://tabelog.com/rst/rstsearch/?sk=PIZZA%20BORSA%20%E6%B1%A0%E8%A2%8B" target="_blank" rel="noopener">ピッツァ ボルサ</a></h3>
       <div class="sub">PIZZA BORSA</div>
       <div class="area">◉ 池袋駅（豊島区）</div>
       <div class="chips"><span class="chip napoli">ナポリ</span><span class="chip price">¥¥</span><span class="chip badge">百名店2025</span></div>
       <p>板橋から最も行きやすい“名店級”の一軒。池袋で本格ナポリピッツァが楽しめる貴重な店で、百名店にも選出。普段の外食を格上げしたい日に。</p>
-      <div class="links"><a href="https://www.google.com/maps/search/PIZZA+BORSA+池袋" target="_blank" rel="noopener">地図で見る ↗</a><span class="note">板橋から一番近い百名店</span></div>
+      <div class="links"><a href="https://tabelog.com/rst/rstsearch/?sk=PIZZA%20BORSA%20%E6%B1%A0%E8%A2%8B" target="_blank" rel="noopener">食べログで見る ↗</a><span class="note">板橋から一番近い百名店</span></div>
     </div>
   </div>
-
-  <div class="mini">
-    <b>もう一歩足を伸ばして（同じく実力派）</b>
-    <div class="row">
-      <a href="https://www.google.com/maps/search/ピッツェリアGG+吉祥寺" target="_blank" rel="noopener">ピッツェリアGG（吉祥寺）</a>
-      <a href="https://www.google.com/maps/search/ナポリスタカ+神谷町" target="_blank" rel="noopener">ナポリスタカ（神谷町・駒沢）</a>
-      <a href="https://www.google.com/maps/search/ファッブリカ1090+御嶽山" target="_blank" rel="noopener">ファッブリカ1090（御嶽山）</a>
-      <a href="https://www.google.com/maps/search/マッシモッタヴィオ+永福町" target="_blank" rel="noopener">マッシモッタヴィオ（永福町）</a>
-      <a href="https://www.google.com/maps/search/ピッツァ+ストラーダ+麻布十番" target="_blank" rel="noopener">ピッツァ ストラーダ（麻布十番）</a>
-      <a href="https://www.google.com/maps/search/ジターリア+ダ+フィリッポ+石神井公園" target="_blank" rel="noopener">ジターリア ダ フィリッポ（石神井公園）</a>
-    </div>
-  </div>
+  <div class="mini"><b>もう一歩足を伸ばして（同じく実力派）</b><div class="row">
+      <a href="https://tabelog.com/rst/rstsearch/?sk=%E3%83%94%E3%83%83%E3%83%84%E3%82%A7%E3%83%AA%E3%82%A2GG%20%E5%90%89%E7%A5%A5%E5%AF%BA" target="_blank" rel="noopener">ピッツェリアGG（吉祥寺）</a>
+      <a href="https://tabelog.com/rst/rstsearch/?sk=%E3%83%8A%E3%83%9D%E3%83%AA%E3%82%B9%E3%82%BF%E3%82%AB%20%E7%A5%9E%E8%B0%B7%E7%94%BA" target="_blank" rel="noopener">ナポリスタカ（神谷町・駒沢）</a>
+      <a href="https://tabelog.com/rst/rstsearch/?sk=%E3%83%95%E3%82%A1%E3%83%83%E3%83%96%E3%83%AA%E3%82%AB1090%20%E5%BE%A1%E5%B6%BD%E5%B1%B1" target="_blank" rel="noopener">ファッブリカ1090（御嶽山）</a>
+      <a href="https://tabelog.com/rst/rstsearch/?sk=%E3%83%9E%E3%83%83%E3%82%B7%E3%83%A2%E3%83%83%E3%82%BF%E3%83%B4%E3%82%A3%E3%82%AA%20%E6%B0%B8%E7%A6%8F%E7%94%BA" target="_blank" rel="noopener">マッシモッタヴィオ（永福町）</a>
+      <a href="https://tabelog.com/rst/rstsearch/?sk=%E3%83%94%E3%83%83%E3%83%84%E3%82%A1%20%E3%82%B9%E3%83%88%E3%83%A9%E3%83%BC%E3%83%80%20%E9%BA%BB%E5%B8%83%E5%8D%81%E7%95%AA" target="_blank" rel="noopener">ピッツァ ストラーダ（麻布十番）</a>
+      <a href="https://tabelog.com/rst/rstsearch/?sk=%E3%82%B8%E3%82%BF%E3%83%BC%E3%83%AA%E3%82%A2%20%E3%83%80%20%E3%83%95%E3%82%A3%E3%83%AA%E3%83%83%E3%83%9D%20%E7%9F%B3%E7%A5%9E%E4%BA%95%E5%85%AC%E5%9C%92" target="_blank" rel="noopener">ジターリア ダ フィリッポ（石神井公園）</a>
+    </div></div>
 </section>
 
-<!-- KNOW -->
 <section id="know">
   <div class="sec-head"><span class="sec-no serif">03</span><div><span class="it">Per Saperne di Più</span><h2 class="serif">知っておくと、もっと旨い</h2></div></div>
   <div style="height:18px"></div>
-
   <div class="panel">
     <h3>ピッツァのスタイル早見表</h3>
     <table>
@@ -331,29 +305,56 @@
       <tr><td><b>アメリカン／NY</b></td><td>大判でしっかりした生地。具だくさんでシェア向き。</td><td>みんなでワイワイ分け合いたい時。</td></tr>
     </table>
   </div>
-
   <div class="tips">
     <div class="t"><b>予約と来店のコツ</b><p>人気のナポリ専門店は、開店直後か平日が狙い目。PST・ダ・イーサ・38THなどは予約必須。2種専門店（聖林館・サヴォイ）は、まずマルゲリータかマリナーラを。</p></div>
     <div class="t"><b>“当たり”の見分け方</b><p>薪窯（または高温の専用窯）がある／メニューを絞っている／生地の熟成にこだわる ― この3つが揃う店は、たいてい間違いがありません。</p></div>
   </div>
-
   <div style="height:16px"></div>
-  <div class="disclaimer"><b>ご利用にあたって</b> ― 営業時間・定休日・価格・メニューは変更されることがあります。お出かけ前に各店の公式情報や食べログ等で最新をご確認ください。地図リンクは店名での検索結果です。掲載は実在の評価・受賞歴に基づいて編集しています。</div>
+  <div class="disclaimer"><b>ご利用にあたって</b> ― 営業時間・定休日・価格・メニューは変更されることがあります。お出かけ前に各店の公式情報や食べログ等で最新をご確認ください。リンクは食べログの店名検索結果です。「行った」チェックはお使いの端末（ブラウザ）にのみ保存され、外部には送信されません。</div>
 </section>
 
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="src">選定の参考：
-      <a href="https://award.tabelog.com/hyakumeiten/pizza/2025" target="_blank" rel="noopener">食べログ ピザ百名店2025</a> ／
-      <a href="https://tabelog.com/pizza/tokyo/A1322/rank/" target="_blank" rel="noopener">食べログ 板橋・東武沿線ランキング</a> ／
-      <a href="https://www.50toppizza.it/" target="_blank" rel="noopener">50 Top Pizza</a>
-    </div>
-    <div>東京＆板橋 ピッツァ名店ガイド ・ 2026 ・ Buon appetito!</div>
-    <a class="totop" href="#top">↑ トップへ</a>
+<footer><div class="wrap">
+  <div class="src">選定の参考：
+    <a href="https://award.tabelog.com/hyakumeiten/pizza/2025" target="_blank" rel="noopener">食べログ ピザ百名店2025</a> ／
+    <a href="https://tabelog.com/pizza/tokyo/A1322/rank/" target="_blank" rel="noopener">食べログ 板橋・東武沿線ランキング</a> ／
+    <a href="https://www.50toppizza.it/" target="_blank" rel="noopener">50 Top Pizza</a>
   </div>
-</footer>
+  <div>東京＆板橋 ピッツァ名店ガイド ・ 2026 ・ Buon appetito!</div>
+  <a class="totop" href="#top">↑ トップへ</a>
+</div></footer>
 
+<script>
+(function(){
+  var KEY="pizza_visited_v1";
+  function load(){ try{ return JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ return {}; } }
+  function save(s){ try{ localStorage.setItem(KEY, JSON.stringify(s)); }catch(e){} }
+  var state=load();
+  function refresh(){
+    var n=0;
+    document.querySelectorAll(".card[data-id]").forEach(function(c){
+      var on=!!state[c.dataset.id];
+      c.classList.toggle("visited", on);
+      var b=c.querySelector(".chk");
+      if(b){ b.setAttribute("aria-pressed", on?"true":"false"); b.title=on?"行った（タップで解除）":"行ったらタップ"; }
+      if(on)n++;
+    });
+    var el=document.getElementById("cnt"); if(el) el.textContent=n;
+  }
+  document.addEventListener("click", function(e){
+    var b=e.target.closest(".chk");
+    if(b){ e.preventDefault();
+      var c=b.closest(".card"); var id=c.dataset.id;
+      if(state[id]) delete state[id]; else state[id]=1;
+      save(state); refresh(); return;
+    }
+    if(e.target.id==="reset"){ e.preventDefault();
+      if(confirm("「行った」チェックを全部消しますか？")){ state={}; save(state); refresh(); }
+    }
+  });
+  refresh();
+})();
+</script>
 </body>
 </html>
